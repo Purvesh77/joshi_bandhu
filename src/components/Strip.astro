@@ -1,27 +1,114 @@
 ---
-// Horizontally scrolling strip of framed images (scroll-snap, no JS).
+// Horizontally scrolling strip of framed images.
+// - Side spacing lines up with the page's .wrap content edge (never flush to the screen edge).
+// - Gentle auto-advance, paused on hover / touch / focus, off-screen, or with reduced motion.
+// - Prev / next buttons on larger screens; native swipe + scroll-snap everywhere.
 import { Image } from 'astro:assets';
-interface Props { items: { img: ImageMetadata; alt: string; caption?: string }[]; height?: number }
-const { items, height = 360 } = Astro.props;
+interface Props { items: { img: ImageMetadata; alt: string; caption?: string }[]; height?: number; label?: string }
+const { items, height = 360, label = 'Gallery' } = Astro.props;
 ---
-<div class="strip-scroll" style={`--h:${height}px`}>
-  <ul>
-    {items.map((it) => (
-      <li>
-        <figure>
-          <div class="frame zoom"><Image src={it.img} alt={it.alt} height={height * 2} densities={[1]} style={`height:var(--h)`} /></div>
-          {it.caption && <figcaption>{it.caption}</figcaption>}
-        </figure>
-      </li>
-    ))}
-  </ul>
+<div class="strip" style={`--h:${height}px`} data-strip>
+  <div class="strip-scroll" tabindex="0" role="region" aria-label={label} data-strip-track>
+    <ul>
+      {items.map((it) => (
+        <li>
+          <figure>
+            <div class="frame zoom"><Image src={it.img} alt={it.alt} height={height * 2} densities={[1]} /></div>
+            {it.caption && <figcaption>{it.caption}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="strip-nav wrap">
+    <button type="button" class="strip-btn" data-dir="-1" aria-label="Previous"><span aria-hidden="true">←</span></button>
+    <button type="button" class="strip-btn" data-dir="1" aria-label="Next"><span aria-hidden="true">→</span></button>
+  </div>
 </div>
+
 <style>
-  .strip-scroll { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter) 1.2rem; scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent; }
-  .strip-scroll ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; width: max-content; }
-  .strip-scroll li { scroll-snap-align: start; }
+  .strip {
+    /* Match the .wrap content edge so the first image starts where the headings start. */
+    --edge: max(var(--gutter), calc((100% - var(--wrap)) / 2));
+  }
+  .strip-scroll {
+    position: relative; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    padding: 0 0 1.2rem;
+    scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .strip-scroll:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+  .strip-scroll ul {
+    list-style: none; display: flex; gap: clamp(1rem, 2.5vw, 1.6rem);
+    margin: 0; padding: 0 var(--edge); width: max-content;
+  }
+  .strip-scroll li { scroll-snap-align: start; flex: none; }
+  .strip-scroll figure { margin: 0; }
   .strip-scroll .frame { height: calc(var(--h) + 20px); }
-  .strip-scroll :global(img) { width: auto !important; max-width: none; object-fit: cover; }
-  .strip-scroll figcaption { text-align: left; max-width: 20rem; }
-  @media (max-width: 600px) { .strip-scroll { --h: 260px !important; } }
+  .strip-scroll :global(img) { height: var(--h); width: auto; max-width: none; object-fit: cover; }
+  .strip-scroll figcaption { text-align: left; max-width: 18rem; }
+
+  .strip-nav { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.6rem; }
+  .strip-btn {
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--gold-soft); background: transparent; color: var(--ink);
+    font-size: 1rem; line-height: 1; transition: background 0.3s, border-color 0.3s, opacity 0.3s;
+  }
+  .strip-btn:hover { background: var(--ivory); border-color: var(--gold); }
+  .strip-btn:disabled { opacity: 0.35; cursor: default; }
+
+  @media (max-width: 600px) {
+    .strip { --h: 240px !important; }
+    .strip-scroll :global(img) { max-width: 78vw; }
+    .strip-nav { display: none; }
+  }
 </style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-strip]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-strip-track]')!;
+    const items = Array.from(track.querySelectorAll<HTMLElement>('li'));
+    const btns = root.querySelectorAll<HTMLButtonElement>('.strip-btn');
+    // The leading padding equals the first item's offset (scroll-padding may read back unresolved).
+    const pad = () => items[0]?.offsetLeft ?? 0;
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+    const step = (dir: number) => {
+      const x = track.scrollLeft + pad();
+      if (dir > 0) {
+        if (track.scrollLeft >= maxScroll() - 4) return track.scrollTo({ left: 0, behavior: 'smooth' });
+        const next = items.find((li) => li.offsetLeft > x + 4);
+        track.scrollTo({ left: next ? next.offsetLeft - pad() : maxScroll(), behavior: 'smooth' });
+      } else {
+        const prev = [...items].reverse().find((li) => li.offsetLeft < x - 4);
+        track.scrollTo({ left: prev ? prev.offsetLeft - pad() : 0, behavior: 'smooth' });
+      }
+    };
+    const sync = () => {
+      btns[0].disabled = track.scrollLeft <= 4;
+      btns[1].disabled = maxScroll() <= 4;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { step(Number(b.dataset.dir)); hold(); }));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+
+    // Auto-advance
+    let visible = false, paused = false, resumeAt = 0;
+    const hold = (ms = 6000) => { resumeAt = Date.now() + ms; };
+    root.addEventListener('mouseenter', () => (paused = true));
+    root.addEventListener('mouseleave', () => (paused = false));
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    track.addEventListener('touchstart', () => hold(8000), { passive: true });
+    track.addEventListener('wheel', () => hold(), { passive: true });
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 }).observe(root);
+    setInterval(() => {
+      if (reduce.matches || !visible || paused || document.hidden || Date.now() < resumeAt) return;
+      if (maxScroll() > 4) step(1);
+    }, 3500);
+  });
+</script>

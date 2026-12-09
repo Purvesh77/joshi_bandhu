@@ -233,3 +233,12 @@ figcaption, .caption {
 .quote::before, .quote::after { color: var(--gold); }
 .quote::before { content: '“'; }
 .quote::after { content: '”'; }
+
+/* Mobile nav open: stop the page behind from scrolling, hide the floating button. */
+html.nav-locked, html.nav-locked body { overflow: hidden; }
+html.nav-locked .wa-float { opacity: 0; visibility: hidden; }
+
+/* Responsive safety nets: embeds and grid children may never force the page wider than the screen. */
+iframe, video, embed, object { max-width: 100%; }
+.split > *, .wrap > * { min-width: 0; }
+p, li, dd, a, h1, h2, h3, figcaption { overflow-wrap: break-word; }

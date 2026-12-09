@@ -94,7 +94,7 @@ const signature = [
       </div>
       <a class="link" href="/collections/">All collections</a>
     </div>
-    <Strip items={signature} height={340} />
+    <Strip items={signature} height={340} label="Signature pieces" />
   </section>
 
   <!-- Story teaser -->
@@ -295,6 +295,8 @@ const signature = [
 
   .signature__head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.5rem; }
   .signature__head h2 { margin: 0; }
+  .signature__head .link { white-space: nowrap; }
+  @media (max-width: 520px) { .signature__head { flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-bottom: 1.8rem; } }
 
   .story__img { width: min(100%, 320px); justify-self: center; }
   .story__img :global(img) { aspect-ratio: 451 / 566; }
