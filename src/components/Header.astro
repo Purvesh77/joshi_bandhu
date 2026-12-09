@@ -1,0 +1,75 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+---
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="site-header__inner wrap">
+    <a href="/" class="brand" aria-label={`${site.name}, home`}>
+      <img class="brand__logo" src="/logo-jb-180.png" width="44" height="45" alt="" />
+      <span class="brand__text">
+        <span class="brand__name">Joshi Bandhu</span>
+        <span class="brand__sub">Gems &amp; Jewellery · Est. 1951</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="visually-hidden">Menu</span>
+      <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background 0.5s var(--ease), padding 0.5s var(--ease), box-shadow 0.5s var(--ease), color 0.5s;
+    padding-block: 1.4rem;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+  }
+  .site-header.is-overlay:not(.is-scrolled) { background: transparent; backdrop-filter: none; color: #f6f0e4; }
+  .site-header.is-scrolled { padding-block: 0.7rem; box-shadow: 0 1px 0 rgba(168, 135, 74, 0.25); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .brand { display: flex; align-items: center; gap: 0.85rem; color: inherit; }
+  .brand__logo { width: 44px; height: auto; flex: none; transition: width 0.5s var(--ease); }
+  .is-scrolled .brand__logo { width: 38px; }
+  .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand__name { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.04em; }
+  .brand__sub { font-size: 0.6rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.75; margin-top: 0.25rem; }
+
+  .site-nav ul { list-style: none; display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); margin: 0; padding: 0; }
+  .site-nav a {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; padding-block: 0.4rem;
+    border-bottom: 1px solid transparent; transition: border-color 0.3s, color 0.3s;
+  }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { border-color: var(--gold); }
+
+  .nav-toggle { display: none; background: none; border: 0; padding: 0.6rem; cursor: pointer; color: inherit; }
+  .nav-toggle__bar { display: block; width: 26px; height: 1px; background: currentColor; margin: 7px 0; transition: transform 0.4s var(--ease); }
+
+  @media (max-width: 960px) {
+    .nav-toggle { display: block; z-index: 2; }
+    .site-nav {
+      position: fixed; inset: 0; background: var(--ivory); color: var(--ink);
+      display: grid; place-items: center; opacity: 0; visibility: hidden;
+      transition: opacity 0.5s var(--ease), visibility 0.5s;
+    }
+    .site-nav ul { flex-direction: column; align-items: center; gap: 1.8rem; }
+    .site-nav a { font-family: var(--serif); font-size: 1.9rem; letter-spacing: 0.02em; text-transform: none; }
+    .site-header.nav-open .site-nav { opacity: 1; visibility: visible; }
+    .site-header.nav-open { color: var(--ink); }
+    .site-header.nav-open .nav-toggle__bar:first-of-type { transform: translateY(4px) rotate(45deg); }
+    .site-header.nav-open .nav-toggle__bar:last-of-type { transform: translateY(-4px) rotate(-45deg); }
+  }
+  @media (max-width: 420px) { .brand__sub { display: none; } }
+</style>

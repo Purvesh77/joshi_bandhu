@@ -1,0 +1,61 @@
+---
+import Seal from './Seal.astro';
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer bg-emerald">
+  <div class="wrap site-footer__top">
+    <div class="site-footer__brand">
+      <img src="/logo-jb-180.png" width="64" height="65" alt="Joshi Bandhu logo" />
+      <p class="site-footer__name">Joshi Bandhu</p>
+      <p class="mr site-footer__mr">{site.taglineMr}</p>
+      <p class="site-footer__en">{site.taglineEn}</p>
+    </div>
+    <div>
+      <p class="eyebrow">Visit</p>
+      <address>
+        <span class="mr">{site.address.lineMr}</span><br />
+        {site.address.line1},<br />{site.address.city}, {site.address.region} {site.address.postal}
+      </address>
+      <a class="link link--light" href={site.mapsUrl} target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div>
+      <p class="eyebrow">Speak with us</p>
+      <ul class="plain">
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={site.mobileHref}>{site.mobile}</a> · <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.facebook} target="_blank" rel="noopener">Facebook · @Joshibandhu</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Explore</p>
+      <ul class="plain">
+        {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <Seal size={84} light />
+    <p>© {year} {site.name} · Jalgaon | Est. 1951 · Three generations, one promise.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: clamp(4rem, 8vw, 6rem) 2.5rem; font-size: 0.95rem; }
+  .site-footer :global(svg) { color: #d9c08c; }
+  .site-footer__top { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .site-footer__name { font-family: var(--serif); font-size: 2rem; margin: 1rem 0 0.2rem; color: #f6f0e4; }
+  .site-footer__mr { font-size: 1.05rem; color: #d9c08c; margin: 0; }
+  .site-footer__en { font-family: var(--serif); font-style: italic; opacity: 0.8; }
+  .site-footer .eyebrow { color: #d9c08c; }
+  address { font-style: normal; margin-bottom: 1.2rem; line-height: 1.8; opacity: 0.9; }
+  .plain { list-style: none; margin: 0; padding: 0; line-height: 2.1; opacity: 0.9; }
+  .plain a:hover { color: #d9c08c; }
+  .link--light { border-color: rgba(217, 192, 140, 0.6); }
+  .site-footer__bottom {
+    display: flex; align-items: center; gap: 1.5rem; margin-top: 4rem; padding-top: 2rem;
+    border-top: 1px solid rgba(217, 192, 140, 0.25); font-size: 0.78rem; letter-spacing: 0.06em; opacity: 0.85;
+  }
+  .site-footer__bottom p { margin: 0; }
+</style>

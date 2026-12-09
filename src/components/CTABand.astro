@@ -1,0 +1,15 @@
+---
+import { waLink } from '../data/site';
+interface Props { title: string; body?: string; message: string; label?: string; secondary?: { href: string; label: string } }
+const { title, body, message, label = 'Enquire on WhatsApp', secondary } = Astro.props;
+---
+<section class="section bg-emerald center cta-band">
+  <div class="narrow">
+    <h2>{title}</h2>
+    {body && <p class="lead">{body}</p>}
+    <div class="btn-row">
+      <a class="btn btn--light" href={waLink(message)} target="_blank" rel="noopener">{label}</a>
+      {secondary && <a class="btn btn--light" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

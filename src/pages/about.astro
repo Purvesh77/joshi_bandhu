@@ -1,0 +1,221 @@
+---
+// About Us, per the client brief: visually minimal. The three core photographs
+// (family heritage · close-up of authentic pearls · expertise) carry the story;
+// the added sections use heritage photos only, never product grids.
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import Seal from '../components/Seal.astro';
+import { Image } from 'astro:assets';
+import { pic } from '../data/collections';
+import { milestones, values, recognition } from '../data/heritage';
+
+const generations = [
+  { when: 'First generation', title: 'Shri Rambhau Joshi', body: 'Born on Ramnavami, 1917. On Vijayadashami 1951 he opens a humble family enterprise, built on honesty, personal relationships and a passion for fine jewellery.' },
+  { when: 'Second generation', title: 'Vijaykumar Joshi', body: 'Carries the legacy forward at Kai. Rambhau Joshi Market, Navi Peth, Jalgaon. A registered valuer, he has been honoured for 45 years of work in gold valuation.' },
+  { when: 'Third generation', title: 'Vinit Vijaykumar Joshi', body: 'A qualified gemmologist from GII, Mumbai, he brings gemstone expertise, certification and a personal approach to every customer.' },
+  { when: 'Today', title: 'Seventy-five years', body: 'Three generations of our family, and now three generations of customers, bound by one promise.' },
+];
+---
+<Base title="Our Story" description="Since 1951, Joshi Bandhu Gems & Jewellery has been part of generations of cherished moments. Three generations, seventy-five years, one promise.">
+  <section class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">About us</span>
+      <h1>A Legacy of Trust.<br /><em>A Love for Jewellery.</em></h1>
+      <p class="lead">75 Years of Trust. A Legacy of Elegance.</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="narrow letter">
+      <p class="dropcap">Since 1951, Joshi Bandhu Gems &amp; Jewellery has been part of generations of cherished moments.</p>
+      <p>Our journey began in Nashirabad with <strong>Shri Rambhau Joshi</strong>, who built a humble family enterprise on honesty, personal relationships and a passion for fine jewellery. The legacy was carried forward by <strong>Vijaykumar Joshi</strong> and today continues under the guidance of the third generation, <strong>Vinit Vijaykumar Joshi</strong>, a qualified Gemmologist from GII, Mumbai.</p>
+    </div>
+  </section>
+
+  <!-- Photo 1: family heritage -->
+  <section class="photo-block">
+    <figure class="frame sepia heritage reveal">
+      <Image src={pic('founder-portrait')} alt="Portrait of Shri Rambhau Joshi, founder of Joshi Bandhu Gems & Jewellery" widths={[451]} sizes="320px" />
+    </figure>
+    <p class="center caption">Shri Rambhau Joshi · founder, 1951</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Three generations</span><h2>One family, one counter</h2></div>
+      <ol class="timeline">
+        {generations.map((t, i) => (
+          <li class={`reveal reveal-delay-${i}`}>
+            <span class="timeline__when">{t.when}</span>
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Photo 2: authentic pearls -->
+  <section class="section bg-parchment">
+    <div class="wrap split split--wide-left">
+      <figure class="frame zoom reveal">
+        <Image src={pic('baroque-strand-black')} alt="Close-up of a real baroque pearl necklace with matching earrings" widths={[430]} sizes="(min-width: 900px) 50vw, 90vw" />
+      </figure>
+      <div class="reveal reveal-delay-1">
+        <p>Based in Jalgaon, we bring together traditional craftsmanship, gemstone expertise and an appreciation for timeless design. Our collections celebrate the beauty of real pearls, authentic Maharashtrian jewellery, natural gemstones, American Diamonds and contemporary creations.</p>
+        <p>From traditional heirlooms and bridal jewellery to thoughtfully customised pieces, we believe every piece of jewellery should have a meaning and every customer should have a personal experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <p class="quote reveal">For us, jewellery is more than an ornament. It is a memory, a tradition, a celebration and often a treasure passed down through generations.</p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">What we stand for</span><h2>Four values, unchanged since 1951</h2></div>
+      <div class="values">
+        {values.map((v, i) => (
+          <div class={`value reveal reveal-delay-${i}`}>
+            <span class="mr value__mr">{v.mr}</span>
+            <h3>{v.en}</h3>
+            <p>{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Letters -->
+  <section class="section">
+    <div class="wrap split split--wide-right">
+      <figure class="frame reveal">
+        <Image src={pic('family-generations')} alt="Members of the Joshi family together in the showroom" widths={[600]} sizes="(min-width: 900px) 42vw, 90vw" />
+        <figcaption>The Joshi family in the showroom</figcaption>
+      </figure>
+      <div class="reveal reveal-delay-1 paper">
+        <span class="eyebrow">Letters to our customers</span>
+        <p class="mr paper__salute">स. न. वि. वि. पत्रास कारण की…</p>
+        <p>Every Vijayadashami, in an age of email and WhatsApp, we still write our customers a letter. A few lines from them:</p>
+        <blockquote>“We have not merely sold pearls, jewellery or gemstones; we have tried to string together relationships.”</blockquote>
+        <blockquote>“Just as families have a family doctor, we are proud to be the family saraf for many.”</blockquote>
+        <blockquote>“If there is a secret to reaching this milestone, it is the principles and values Kai. Rambhau-ji rooted in us, which we still hold dear.”</blockquote>
+        <p class="paper__sign">आपलेच, जोशी बंधू</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Milestones</span><h2>Seventy-five years, in moments</h2></div>
+      <ol class="milestones">
+        {milestones.map((m) => (
+          <li class="reveal">
+            <span class="milestones__year">{m.year}</span>
+            <div><h3>{m.title}</h3><p>{m.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Photo 3: expertise -->
+  <section class="section">
+    <div class="wrap split split--wide-right split--flip">
+      <figure class="frame reveal">
+        <!-- TODO(client): replace with a photograph of Vinit examining gemstones -->
+        <Image src={pic('showroom-vinit')} alt="A customer in conversation at the Joshi Bandhu showroom in Navi Peth, Jalgaon" widths={[640, 960]} sizes="(min-width: 900px) 55vw, 90vw" />
+      </figure>
+      <div class="reveal reveal-delay-1">
+        <p class="lead">As we celebrate 75 years, our commitment remains unchanged: genuine materials, thoughtful craftsmanship, honest guidance and relationships built on trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showroom + recognition -->
+  <section class="section bg-parchment">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Our home</span>
+        <h2>Kai. Rambhau Joshi Market</h2>
+        <p>Our showroom at 89, Navi Peth carries the founder’s name. Renewed on Vijayadashami 2020 under the motto <span class="mr">वसा परंपरेचा, ध्यास नाविन्याचा</span> (a vow to tradition, a passion for the new), it remains the place where families sit, take their time and talk.</p>
+        <ul class="recog">
+          {recognition.map((r) => (<li><strong>{r.title}</strong><span>{r.by}</span></li>))}
+        </ul>
+      </div>
+      <figure class="frame reveal reveal-delay-1">
+        <Image src={pic('storefront-2014b')} alt="The Joshi Bandhu storefront decorated with marigold garlands" widths={[600]} sizes="(min-width: 900px) 45vw, 90vw" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section bg-emerald closing">
+    <div class="narrow center">
+      <Seal size={110} light />
+      <p class="closing__line">Three generations. Seventy-five years. One promise: to make every piece as meaningful as the moment it celebrates.</p>
+      <p class="closing__sign">With gratitude,<br /><span>The Joshi Family</span></p>
+      <p class="closing__foot">Joshi Bandhu Gems &amp; Jewellery · Jalgaon | Est. 1951</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section--tight { padding-block: clamp(2rem, 5vw, 4rem); }
+  .page-hero h1 em { color: var(--gold); font-weight: 300; }
+  .letter p { font-size: 1.1rem; color: var(--ink-soft); }
+  .letter strong { font-weight: 400; color: var(--ink); }
+  .dropcap { font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) !important; line-height: 1.45; color: var(--ink) !important; }
+  .dropcap::first-letter { float: left; font-size: 4.2em; line-height: 0.8; padding: 0.08em 0.12em 0 0; color: var(--gold); }
+
+  .photo-block { padding-block: 1rem 2rem; }
+  .heritage { width: min(80vw, 320px); margin: 0 auto; }
+  .heritage :global(img) { aspect-ratio: 451 / 566; }
+
+  .timeline { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 2.5rem; position: relative; }
+  @media (min-width: 900px) {
+    .timeline { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 0.75rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-soft) 8%, var(--gold-soft) 92%, transparent); }
+  }
+  .timeline li { position: relative; padding-top: 2.2rem; }
+  .timeline li::before { content: ''; position: absolute; top: 0.35rem; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 6px rgba(168, 135, 74, 0.35); }
+  .timeline__when { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+  .timeline h3 { margin: 0.4rem 0 0.6rem; font-size: 1.5rem; }
+  .timeline p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .values { display: grid; gap: 2.5rem; margin-top: 3.5rem; }
+  @media (min-width: 800px) { .values { grid-template-columns: repeat(4, 1fr); } }
+  .value { text-align: center; padding: 2rem 1.2rem; border: 1px solid rgba(168, 135, 74, 0.3); background: var(--ivory); }
+  .value__mr { color: var(--gold); font-size: 1.15rem; }
+  .value h3 { margin: 0.3rem 0 0.6rem; }
+  .value p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+  .paper { background: #fffdf8; border: 1px solid rgba(168, 135, 74, 0.35); padding: clamp(1.8rem, 4vw, 3rem); box-shadow: 0 30px 60px -40px rgba(30, 27, 24, 0.35); position: relative; }
+  .paper::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(168, 135, 74, 0.18); pointer-events: none; }
+  .paper__salute { font-size: 1.3rem; color: var(--emerald); }
+  .paper blockquote { margin: 1.2rem 0; padding-left: 1.2rem; border-left: 1px solid var(--gold); font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
+  .paper__sign { text-align: right; font-family: var(--deva); color: var(--gold); font-size: 1.15rem; margin: 1.5rem 0 0; }
+
+  .milestones { list-style: none; margin: 3.5rem auto 0; padding: 0; max-width: 820px; }
+  .milestones li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid rgba(168, 135, 74, 0.3); }
+  .milestones__year { font-family: var(--serif); font-size: 2rem; color: var(--gold); line-height: 1; }
+  .milestones h3 { margin: 0 0 0.3rem; font-size: 1.4rem; }
+  .milestones p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 520px) { .milestones li { grid-template-columns: 1fr; gap: 0.4rem; } }
+
+  .recog { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .recog li { display: flex; flex-direction: column; padding: 0.9rem 0; border-top: 1px solid rgba(168, 135, 74, 0.3); }
+  .recog strong { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; }
+  .recog span { font-size: 0.88rem; color: var(--muted); }
+
+  .closing { padding-block: clamp(5rem, 10vw, 8rem); }
+  .closing__line { font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.4; margin: 2rem 0; color: #f6f0e4; font-weight: 300; }
+  .closing__sign { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: #d9c08c; }
+  .closing__sign span { font-size: 1.8rem; }
+  .closing__foot { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.75; margin-top: 2.5rem; }
+</style>

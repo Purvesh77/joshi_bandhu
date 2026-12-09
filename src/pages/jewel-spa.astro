@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import { Image } from 'astro:assets';
+import { waLink } from '../data/site';
+import craft from '../assets/img/craft-laffa.jpg';
+import strands from '../assets/img/pearl-strands-range.jpg';
+import { pic } from '../data/collections';
+import FAQ from '../components/FAQ.astro';
+
+const care = [
+  { img: pic('pearl-nath'), t: 'Nath', d: 'Re-securing pearls and stones, cleaning and polishing the gold.' },
+  { img: pic('vaki-classic'), t: 'Vaki & bajuband', d: 'Cleaning carved gold, tightening links and settings.' },
+  { img: pic('pearl-stringing'), t: 'Pearl malas', d: 'Washing, re-knotting and restringing on fresh silk.' },
+  { img: pic('pearl-bangles'), t: 'Bangles & tode', d: 'Polishing, replacing missing pearls, restoring shape.' },
+];
+const faq = [
+  { q: 'What can I bring to Jewel Spa?', a: 'Gold, pearl, gemstone and silver jewellery, especially heirloom pieces: nath, malas, bangles, vaki, rings and earrings.' },
+  { q: 'How long does it take?', a: 'Simple cleaning can often be done the same day. Restringing and restoration take longer; we will tell you when we examine the piece.' },
+  { q: 'Will the piece lose its original character?', a: 'No. Our aim is to care for the piece, not to remake it. Any change is discussed with you first.' },
+  { q: 'Can you restring pearls not bought from you?', a: 'Yes. Bring them in and we will examine and restring them with the same care.' },
+];
+
+
+const steps = [
+  { n: 'I', t: 'Bring it in', d: 'Bring your heirloom to our Navi Peth counter: a nath, a mala, a chinchpeti, a ring.' },
+  { n: 'II', t: 'We examine', d: 'We assess the stones, pearls, thread and settings, and explain what the piece needs.' },
+  { n: 'III', t: 'Care & restore', d: 'Cleaning, pearl restringing and careful restoration, done respectfully, keeping its character.' },
+  { n: 'IV', t: 'Returned with its story', d: 'Your jewellery comes home with a renewed shine and the same memories.' },
+];
+---
+<Base title="Jewel Spa" description="Jewel Spa at Joshi Bandhu, Jalgaon: cleaning, pearl restringing and restoration that gives heirloom jewellery new shine while preserving its story.">
+  <section class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">Jewel Spa · ज्वेल स्पा</span>
+      <h1>New shine for <em>old memories</em></h1>
+      <p class="mr" style="font-size:1.2rem;color:var(--emerald)">आपल्या आठवणींचे ऋणानुबंध जपणाऱ्या दागिन्यांना नवी झळाळी</p>
+      <p class="lead">Care for the jewellery that holds your family’s memories.</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split split--wide-left">
+      <figure class="frame reveal"><Image src={craft} alt="Hands carefully re-finishing a traditional piece over a tray of pearls" widths={[500]} sizes="(min-width: 900px) 50vw, 90vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <p class="lead">A nath bought from our grandfather sixty or seventy years ago recently returned to us, not just for restoration, but to relive its story.</p>
+        <p>For seventy-five years, we have not only made jewellery; we have looked after it. Our Jewel Spa gives your pieces the care they deserve, so that they can be worn today and handed down tomorrow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap split split--wide-right">
+      <figure class="frame reveal"><Image src={pic('jewel-spa-banner')} alt="Jewel Spa at Joshi Bandhu" widths={[600, 900]} sizes="(min-width: 900px) 55vw, 90vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">Since Vijayadashami 2020</span>
+        <h2>A first for Jalgaon</h2>
+        <p>Jewel Spa opened with our renewed showroom on Vijayadashami 2020, the first service of its kind in Jalgaon: a dedicated counter where jewellery is examined, cleaned and restored by people who understand it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">What we care for</span><h2>Every piece, its own treatment</h2></div>
+      <div class="care-grid">
+        {care.map((c, i) => (
+          <figure class={`reveal reveal-delay-${i}`}>
+            <div class="frame zoom"><Image src={c.img} alt={c.t} widths={[400]} sizes="(min-width: 900px) 22vw, 45vw" /></div>
+            <figcaption><h3>{c.t}</h3><p>{c.d}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">How it works</span><h2>Four quiet steps</h2></div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class={`reveal reveal-delay-${i}`}><span class="steps__n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Between visits</span>
+        <h2>Keep your pearls glowing</h2>
+        <ul class="tips">
+          <li>Wipe with a soft cloth after wearing.</li>
+          <li>Store in a closed box, apart from other jewellery.</li>
+          <li>Keep away from perfume, soap and acids.</li>
+          <li>Restring every two to three years.</li>
+        </ul>
+        <a class="link" href="/gemmology/">More care guidance</a>
+      </div>
+      <figure class="frame zoom reveal"><Image src={strands} alt="Pearl strands of varying sizes, freshly strung" widths={[450]} sizes="(min-width: 900px) 45vw, 90vw" /></figure>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="narrow"><FAQ items={faq} /></div>
+  </section>
+
+  <section class="section bg-emerald center">
+    <div class="narrow">
+      <h2>Have an heirloom that needs care?</h2>
+      <p class="lead">Send us a photo on WhatsApp and we will tell you what we can do.</p>
+      <div class="btn-row"><a class="btn btn--light" href={waLink('Namaste! I have a piece of jewellery I would like to bring to your Jewel Spa.')} target="_blank" rel="noopener">WhatsApp a photo</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-hero h1 em { color: var(--gold); }
+  .steps { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { border-top: 1px solid var(--gold-soft); padding-top: 1.5rem; }
+  .steps__n { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); letter-spacing: 0.1em; }
+  .steps p { color: var(--ink-soft); font-size: 0.95rem; }
+  .tips { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+  .tips li { padding: 0.7rem 0 0.7rem 1.6rem; border-bottom: 1px solid rgba(168, 135, 74, 0.25); position: relative; color: var(--ink-soft); }
+  .tips li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--gold); }
+  .care-grid { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .care-grid { grid-template-columns: repeat(4, 1fr); } }
+  .care-grid :global(img) { aspect-ratio: 1; object-fit: cover; }
+  .care-grid figcaption { text-align: left; font-style: normal; }
+  .care-grid h3 { margin: 1rem 0 0.3rem; font-size: 1.3rem; }
+  .care-grid p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+</style>

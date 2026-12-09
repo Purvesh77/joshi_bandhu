@@ -1,0 +1,27 @@
+---
+// Horizontally scrolling strip of framed images (scroll-snap, no JS).
+import { Image } from 'astro:assets';
+interface Props { items: { img: ImageMetadata; alt: string; caption?: string }[]; height?: number }
+const { items, height = 360 } = Astro.props;
+---
+<div class="strip-scroll" style={`--h:${height}px`}>
+  <ul>
+    {items.map((it) => (
+      <li>
+        <figure>
+          <div class="frame zoom"><Image src={it.img} alt={it.alt} height={height * 2} densities={[1]} style={`height:var(--h)`} /></div>
+          {it.caption && <figcaption>{it.caption}</figcaption>}
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .strip-scroll { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter) 1.2rem; scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent; }
+  .strip-scroll ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; width: max-content; }
+  .strip-scroll li { scroll-snap-align: start; }
+  .strip-scroll .frame { height: calc(var(--h) + 20px); }
+  .strip-scroll :global(img) { width: auto !important; max-width: none; object-fit: cover; }
+  .strip-scroll figcaption { text-align: left; max-width: 20rem; }
+  @media (max-width: 600px) { .strip-scroll { --h: 260px !important; } }
+</style>

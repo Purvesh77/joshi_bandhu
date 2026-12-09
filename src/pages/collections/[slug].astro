@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ornament from '../../components/Ornament.astro';
+import { Image } from 'astro:assets';
+import { collections, type Collection } from '../../data/collections';
+import { waLink } from '../../data/site';
+import FAQ from '../../components/FAQ.astro';
+import CTABand from '../../components/CTABand.astro';
+
+export function getStaticPaths() {
+  return collections.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Collection };
+const idx = collections.findIndex((x) => x.slug === c.slug);
+const next = collections[(idx + 1) % collections.length];
+const related = [1, 2, 3].map((k) => collections[(idx + k) % collections.length]);
+---
+<Base title={c.title} description={c.summary} ogImage={c.cover}>
+  <section class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">{c.kicker}</span>
+      <p class="mr hero-mr">{c.titleMr}</p>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.summary}</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="narrow intro">
+      {c.intro.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  {c.highlights?.length > 0 && (
+    <section class="section section--tight">
+      <div class="wrap highlights">
+        {c.highlights.map((h, i) => (
+          <div class={`hl reveal reveal-delay-${i % 4}`}>
+            <span class="hl__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{h.title}</h3>
+            <p>{h.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="gallery">
+        {c.pieces.map((p, i) => (
+          <figure class={`piece reveal reveal-delay-${i % 3}`}>
+            <div class="frame zoom piece__img">
+              <Image src={p.img} alt={`${p.title}${p.note ? ': ' + p.note : ''}`} widths={[360, 640]} sizes="(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" />
+            </div>
+            <figcaption>
+              <span class="piece__title">{p.title}</span>
+              {p.note && <span class="piece__note">{p.note}</span>}
+              <a class="link piece__cta" href={waLink(`Namaste! I am interested in "${p.title}" from your ${c.title} collection. Could you share details?`)} target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="center caption" style="margin-top:3rem">Our showroom holds far more than we can show here. Visit us, or ask on WhatsApp for pieces in your style.</p>
+    </div>
+  </section>
+
+  {c.notes && (
+    <section class="section">
+      <div class="wrap notes">
+        {c.notes.map((n) => (
+          <div class="note reveal">
+            <h3>{n.title}</h3>
+            <p>{n.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {c.faq && (
+    <section class="section bg-parchment">
+      <div class="narrow"><FAQ items={c.faq} /></div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Continue exploring</span><h2>More from our showroom</h2></div>
+      <div class="related">
+        {related.map((r) => (
+          <a class="rel reveal" href={`/collections/${r.slug}/`}>
+            <div class="frame zoom"><Image src={r.cover} alt={r.title} widths={[400, 600]} sizes="(min-width: 900px) 30vw, 90vw" /></div>
+            <span class="mr rel__mr">{r.titleMr}</span>
+            <h3>{r.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand title={`Looking for something in ${c.title}?`} body="Tell us the occasion and your style. We will share pieces from the showroom on WhatsApp." message={`Namaste! I would like to see pieces from your ${c.title} collection.`} secondary={{ href: '/visit/', label: 'Visit the store' }} />
+</Base>
+<style>
+  .hero-mr { color: var(--gold); font-size: 1.4rem; margin-bottom: 0.2rem; }
+  .intro p { font-size: 1.1rem; color: var(--ink-soft); }
+  .intro p:first-child { font-family: var(--serif); font-size: 1.5rem; line-height: 1.5; color: var(--ink); }
+  .gallery { columns: 1; column-gap: 2.2rem; }
+  @media (min-width: 600px) { .gallery { columns: 2; } }
+  @media (min-width: 1000px) { .gallery { columns: 3; } }
+  .piece { break-inside: avoid; margin: 0 0 2.6rem; }
+  .piece figcaption { margin-top: 1rem; font-style: normal; font-family: var(--sans); display: flex; flex-direction: column; gap: 0.25rem; }
+  .piece__title { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+  .piece__note { font-size: 0.9rem; color: var(--muted); }
+  .piece__cta { align-self: flex-start; margin-top: 0.7rem; font-size: 0.66rem; }
+  .notes { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .notes { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  .note { border-top: 1px solid var(--gold-soft); padding-top: 1.6rem; }
+  .note p { color: var(--ink-soft); }
+  .section--tight { padding-block: clamp(2rem, 5vw, 4rem); }
+  .highlights { display: grid; gap: 2rem; }
+  @media (min-width: 800px) { .highlights { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+  .hl { border-top: 1px solid var(--gold-soft); padding-top: 1.2rem; }
+  .hl__n { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+  .hl h3 { margin: 0.3rem 0 0.5rem; font-size: 1.35rem; }
+  .hl p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+  .related { display: grid; gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 800px) { .related { grid-template-columns: repeat(3, 1fr); } }
+  .rel { text-decoration: none; color: inherit; text-align: center; }
+  .rel :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  .rel__mr { display: block; margin-top: 1rem; color: var(--gold); }
+  .rel h3 { margin: 0.2rem 0 0; }
+</style>

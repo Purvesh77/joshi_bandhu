@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ornament from '../../components/Ornament.astro';
+import { Image } from 'astro:assets';
+import { collections, pic } from '../../data/collections';
+import { occasions } from '../../data/heritage';
+import CTABand from '../../components/CTABand.astro';
+---
+<Base title="Collections" description="Real pearls, certified gemstones, Maharashtrian traditional jewellery and contemporary bespoke pieces from Joshi Bandhu, Jalgaon.">
+  <section class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">Collections</span>
+      <h1>Made to be <em>treasured</em></h1>
+      <p class="lead">Six collections, one standard: genuine materials and honest craftsmanship.</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap list">
+      {collections.map((c, i) => (
+        <a class:list={['row', 'reveal', { 'row--flip': i % 2 }]} href={`/collections/${c.slug}/`}>
+          <figure class="frame zoom row__img">
+            <Image src={c.cover} alt={c.title} widths={[400, 640]} sizes="(min-width: 900px) 42vw, 90vw" />
+          </figure>
+          <div class="row__body">
+            <span class="eyebrow">{c.kicker}</span>
+            <span class="mr row__mr">{c.titleMr}</span>
+            <h2>{c.title}</h2>
+            <p class="lead">{c.summary}</p>
+            <span class="link">View collection</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Shop by occasion</span><h2>For every celebration</h2></div>
+      <div class="occ">
+        {occasions.map((o) => (
+          <a class="occ__item reveal" href={o.href}>
+            <span class="mr">{o.mr}</span>
+            <h3>{o.title}</h3>
+            <p>{o.body}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Craftsmanship</span>
+        <h2>Strung, set and finished by hand</h2>
+        <p class="lead">Every strand is knotted, every setting checked, at our own counter in Navi Peth.</p>
+      </div>
+      <div class="craft">
+        <figure class="frame zoom reveal"><Image src={pic('pearl-stringing')} alt="Pearls being strung by hand" widths={[480]} sizes="(min-width: 900px) 30vw, 90vw" /><figcaption>Stringing</figcaption></figure>
+        <figure class="frame zoom reveal reveal-delay-1"><Image src={pic('craft-gold-pearls')} alt="Gold and pearl jewellery being crafted" widths={[480]} sizes="(min-width: 900px) 30vw, 90vw" /><figcaption>Setting</figcaption></figure>
+        <figure class="frame zoom reveal reveal-delay-2"><Image src={pic('craft-laffa')} alt="A finished pearl laffa" widths={[480]} sizes="(min-width: 900px) 30vw, 90vw" /><figcaption>Finishing</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Jewellery schemes</span>
+        <h2>Build your treasure, month by month</h2>
+        <p>Our pearl jewellery schemes and the <strong>Ratnavali</strong> monthly scheme for real diamond jewellery let families plan for weddings and festivals at their own pace.</p>
+        <p class="caption" style="text-align:left">Ask at the counter or on WhatsApp for current scheme details.</p>
+      </div>
+      <figure class="frame reveal reveal-delay-1"><Image src={pic('showroom-scheme')} alt="Jewellery scheme at the Joshi Bandhu showroom" widths={[600]} sizes="(min-width: 900px) 45vw, 90vw" /></figure>
+    </div>
+  </section>
+
+  <CTABand title="Can’t find what you’re looking for?" body="We design and make pieces to order, from a single pearl stud to a bridal set." message="Namaste! I would like to discuss a custom piece of jewellery." secondary={{ href: '/visit/', label: 'Visit the store' }} />
+</Base>
+<style>
+  .page-hero h1 em { color: var(--gold); }
+  .list { display: grid; gap: clamp(4rem, 9vw, 7rem); }
+  .row { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 1fr 1fr; gap: 6rem; }
+    .row--flip .row__img { order: 2; }
+  }
+  .row__img { aspect-ratio: 4 / 3; }
+  .row__mr { display: block; color: var(--gold); font-size: 1.2rem; }
+  .row__body .eyebrow { margin-bottom: 0.6rem; }
+  .occ { display: grid; gap: 1.5rem; margin-top: 3rem; }
+  @media (min-width: 700px) { .occ { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .occ { grid-template-columns: repeat(3, 1fr); } }
+  .occ__item { display: block; padding: 2rem; background: var(--ivory); border: 1px solid rgba(168, 135, 74, 0.3); text-decoration: none; color: inherit; transition: border-color 0.4s; }
+  .occ__item:hover { border-color: var(--gold); }
+  .occ__item .mr { color: var(--gold); }
+  .occ__item h3 { margin: 0.3rem 0 0.5rem; }
+  .occ__item p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .craft { display: grid; gap: 2rem; margin-top: 3rem; }
+  @media (min-width: 800px) { .craft { grid-template-columns: repeat(3, 1fr); } }
+  .craft :global(img) { aspect-ratio: 1; object-fit: cover; }
+  .craft figcaption { text-align: center; }
+</style>

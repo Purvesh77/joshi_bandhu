@@ -1,0 +1,347 @@
+---
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import Ornament from '../components/Ornament.astro';
+import Strip from '../components/Strip.astro';
+import { Image } from 'astro:assets';
+import { collections, pic } from '../data/collections';
+import { recognition, occasions } from '../data/heritage';
+import { site, waLink } from '../data/site';
+
+const signature = [
+  ['pearl-haar-brooch', 'Panchladi with emerald brooch'],
+  ['pearl-grape-brooch', 'Grape-cluster pearl brooch'],
+  ['pearl-bust-bluewhite', 'Ocean strands'],
+  ['pearl-haar-sunburst', 'Sunburst haar'],
+  ['coral-pearl-necklace', 'Coral & pearl'],
+  ['pearl-choker-ruby', 'Five-line choker'],
+  ['navratna-pendant', 'Navratna pendant'],
+  ['pearl-multistrand-jhumka', 'Many-strand mala'],
+].map(([n, c]) => ({ img: pic(n), alt: c, caption: c }));
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow reveal">Jalgaon · Since 1951</span>
+        <h1 class="reveal reveal-delay-1">A Legacy of Trust.<br /><em>A Love for Jewellery.</em></h1>
+        <p class="mr hero__mr reveal reveal-delay-2">{site.taglineMr}</p>
+        <p class="lead reveal reveal-delay-2">
+          Three generations of real pearls, certified gemstones and authentic Maharashtrian jewellery, now celebrating seventy-five years.
+        </p>
+        <div class="btn-row reveal reveal-delay-3">
+          <a class="btn" href="/collections/pearls/">Explore Pearls</a>
+          <a class="btn btn--gold" href="/visit/">Visit the Store</a>
+        </div>
+      </div>
+      <div class="hero__media reveal reveal-delay-2">
+        <figure class="frame hero__frame">
+          <Image src={pic('royal-touch-haar')} alt="Two-line real pearl haar with a carved green-stone Lakshmi pendant" widths={[400, 526]} sizes="(min-width: 900px) 34vw, 86vw" loading="eager" fetchpriority="high" />
+        </figure>
+        <Seal class="hero__seal" size={128} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 75 years strip -->
+  <section class="bg-emerald strip">
+    <div class="wrap strip__grid">
+      <div><span class="strip__num">75</span><span class="strip__label">Years of trust</span></div>
+      <div><span class="strip__num">3</span><span class="strip__label">Generations</span></div>
+      <div><span class="strip__num">1</span><span class="strip__label">Promise</span></div>
+      <p class="strip__line">To make every piece as meaningful as the moment it celebrates.</p>
+    </div>
+  </section>
+
+  <!-- Two pillars -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Our two loves</span>
+        <h2>Pearls &amp; Gemstones</h2>
+        <p class="lead">For seventy-five years our counter has been known for two things: real pearls and honest gemstones.</p>
+      </div>
+      <div class="pillars">
+        <a class="pillar reveal" href="/collections/pearls/">
+          <div class="pillar__img zoom"><Image src={pic('pearl-strands-velvet')} alt="Strands of real pearls arranged on navy velvet" widths={[296]} sizes="(min-width: 900px) 280px, 70vw" /></div>
+          <div class="pillar__body">
+            <span class="mr pillar__mr">मोती</span>
+            <h3>Real Pearls</h3>
+            <p>Freshwater, baroque and mother-of-pearl, strung by hand into haars, chokers, tanmanis and everyday pieces.</p>
+            <span class="link">Discover pearls</span>
+          </div>
+        </a>
+        <a class="pillar reveal reveal-delay-1" href="/collections/gemstones/">
+          <div class="pillar__img zoom"><Image src={pic('yellow-sapphire')} alt="A cushion-cut natural yellow sapphire (Pushkaraj)" widths={[230]} sizes="(min-width: 900px) 280px, 70vw" /></div>
+          <div class="pillar__body">
+            <span class="mr pillar__mr">रत्ने</span>
+            <h3>Certified Gemstones</h3>
+            <p>Navratna, rashi ratna and semi-precious stones, chosen and explained by a GII-qualified gemmologist.</p>
+            <span class="link">Discover gemstones</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature pieces -->
+  <section class="section bg-parchment signature">
+    <div class="wrap signature__head">
+      <div>
+        <span class="eyebrow">From our counter</span>
+        <h2>Signature pieces</h2>
+      </div>
+      <a class="link" href="/collections/">All collections</a>
+    </div>
+    <Strip items={signature} height={340} />
+  </section>
+
+  <!-- Story teaser -->
+  <section class="section">
+    <div class="wrap split split--wide-right">
+      <figure class="frame sepia story__img reveal">
+        <Image src={pic('founder-portrait')} alt="Portrait of Shri Rambhau Joshi, founder of Joshi Bandhu" widths={[450]} sizes="300px" />
+        <figcaption>Shri Rambhau Joshi, founder</figcaption>
+      </figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">Our story</span>
+        <h2>It began in Nashirabad, in 1951.</h2>
+        <p class="lead">Shri Rambhau Joshi built a humble family enterprise on honesty, personal relationships and a passion for fine jewellery.</p>
+        <p>The legacy was carried forward by Vijaykumar Joshi and continues today under the third generation, Vinit Vijaykumar Joshi, a qualified gemmologist from GII, Mumbai. Many families who first came to Rambhau-ji now send their grandchildren to us.</p>
+        <a class="link" href="/about/">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Collections</span>
+        <h2>Curated, not crowded</h2>
+        <p class="lead">Six collections, one standard: genuine materials and honest craftsmanship.</p>
+      </div>
+      <div class="tiles">
+        {collections.map((c, i) => (
+          <a class={`tile reveal reveal-delay-${i % 3}`} href={`/collections/${c.slug}/`}>
+            <div class="tile__img zoom"><Image src={c.cover} alt={c.title} widths={[360, 560]} sizes="(min-width: 900px) 30vw, 46vw" /></div>
+            <span class="mr tile__mr">{c.titleMr}</span>
+            <h3>{c.title}</h3>
+            <p class="tile__sum">{c.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Showroom -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Our home in Navi Peth</span>
+        <h2>A showroom built on relationships</h2>
+        <p class="lead">At Kai. Rambhau Joshi Market, families sit, take their time and talk. Many have been coming for three generations.</p>
+      </div>
+      <div class="showroom">
+        <figure class="frame showroom__a reveal"><Image src={pic('storefront-signage')} alt="The Joshi Bandhu storefront with its JB sign and festive marigold garlands" widths={[590]} sizes="(min-width: 900px) 60vw, 92vw" /></figure>
+        <figure class="frame showroom__b reveal reveal-delay-1"><Image src={pic('showroom-customers')} alt="Customers being served at the Joshi Bandhu counter" widths={[600]} sizes="(min-width: 900px) 36vw, 92vw" /></figure>
+        <figure class="frame showroom__c reveal reveal-delay-2"><Image src={pic('craft-gold-pearls')} alt="Hand-picking gold beads and pearls at the counter" widths={[600]} sizes="(min-width: 900px) 30vw, 92vw" /></figure>
+        <div class="showroom__text reveal reveal-delay-2">
+          <p class="quote quote--small">Only the best, hand-picked for you.</p>
+          <p>Every bead and pearl is chosen by hand at our counter. Come and see the difference that care makes.</p>
+          <a class="link" href="/visit/">Plan your visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise -->
+  <section class="section bg-emerald">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow" style="color:#d9c08c">The Joshi Bandhu promise</span>
+        <h2>Genuine materials. Honest guidance.</h2>
+        <ul class="promises">
+          <li><strong>Real pearls, real stones.</strong> Every piece is what we say it is, and we will show you why.</li>
+          <li><strong>Certified gemstones.</strong> Selected and explained by a GII-qualified gemmologist.</li>
+          <li><strong>Hand-finished craft.</strong> Laffas, chinchpetis and malas strung and finished at our counter.</li>
+          <li><strong>Jewel Spa.</strong> Cleaning, restringing and restoration that gives heirlooms a second life.</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--light" href="/gemmology/">Gemstone guidance</a><a class="btn btn--light" href="/jewel-spa/">Jewel Spa</a></div>
+      </div>
+      <figure class="frame frame--dark reveal reveal-delay-1">
+        <Image src={pic('craft-laffa')} alt="Hands finishing a traditional laffa choker on a velvet tray of pearls" widths={[500]} sizes="(min-width: 900px) 44vw, 90vw" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Occasions -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">For every occasion</span>
+        <h2>Moments we have dressed for 75 years</h2>
+      </div>
+      <div class="occasions">
+        {occasions.map((o, i) => (
+          <a class={`occasion reveal reveal-delay-${i % 3}`} href={o.href}>
+            <span class="mr">{o.mr}</span>
+            <h3>{o.title}</h3>
+            <p>{o.body}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section class="section bg-parchment">
+    <div class="wrap split split--wide-right">
+      <figure class="frame reveal"><Image src={pic('award-2019')} alt="Joshi Bandhu receiving the Business Excellence 2019 award at the Global Business Leadership Forum" widths={[600]} sizes="(min-width: 900px) 40vw, 90vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">Recognition</span>
+        <h2>Trust, recognised</h2>
+        <ul class="recog">
+          {recognition.map((r) => (
+            <li><strong>{r.title}</strong><span>{r.by}</span><em>{r.note}</em></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Family saraf -->
+  <section class="section">
+    <div class="narrow center">
+      <Ornament />
+      <p class="quote reveal">Just as families have a family doctor, we are proud to be the <span class="nowrap">family saraf</span> for many.</p>
+      <p class="caption reveal">From our anniversary letter. Today, the third generation of our customers trusts the third generation of our family.</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <!-- Memories -->
+  <section class="section bg-emerald">
+    <div class="wrap split split--wide-left">
+      <figure class="frame frame--dark reveal"><Image src={pic('showroom-vinit')} alt="A customer sharing memories of her jewellery at the Joshi Bandhu showroom" widths={[640, 960]} sizes="(min-width: 900px) 52vw, 90vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow" style="color:#d9c08c">आठवण माझ्या दागिन्याची</span>
+        <h2>Memories of my jewellery</h2>
+        <p class="lead">Every piece from our counter has a story: a wedding, a first salary, a grandmother’s gift.</p>
+        <p style="color:#ddd3c1">Do you have a memory of jewellery from Joshi Bandhu? Write to us, by letter if you can. With your permission, we would love to share it in our series.</p>
+        <div class="btn-row"><a class="btn btn--light" href={waLink('Namaste! I would like to share a memory of my jewellery from Joshi Bandhu.')} target="_blank" rel="noopener">Share your memory</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section bg-parchment">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Visit us</span>
+        <h2>Navi Peth, Jalgaon</h2>
+        <p class="mr" style="font-size:1.15rem">{site.address.lineMr}</p>
+        <p>{site.address.line1}, {site.address.city}, {site.address.region} {site.address.postal}</p>
+        <p><a href={site.phoneHref}>{site.phone}</a> · <a href={site.mobileHref}>{site.mobile}</a></p>
+        <div class="btn-row">
+          <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn--gold" href={waLink('Namaste! I would like to visit your showroom.')} target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="map frame">
+        <iframe title="Map to Joshi Bandhu Gems & Jewellery, Navi Peth, Jalgaon" src={site.mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(8rem, 14vw, 10.5rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .hero__grid { display: grid; gap: clamp(3rem, 6vw, 5rem); align-items: center; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; } }
+  .hero h1 em { color: var(--gold); font-weight: 300; }
+  .hero__mr { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); color: var(--emerald); margin-bottom: 1rem; }
+  .hero .lead { max-width: 34rem; margin-bottom: 2.2rem; }
+  .hero__media { position: relative; justify-self: center; width: min(100%, 440px); }
+  .hero__frame { aspect-ratio: 526 / 615; }
+  .hero__seal { position: absolute; left: -54px; bottom: -40px; background: var(--ivory); border-radius: 50%; padding: 4px; }
+  @media (max-width: 600px) { .hero__seal { left: -12px; bottom: -34px; width: 96px; height: 96px; } }
+
+  .strip { padding-block: 2.6rem; }
+  .strip__grid { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 2rem 3.5rem; align-items: center; }
+  .strip__grid > div { display: flex; align-items: baseline; gap: 0.7rem; }
+  .strip__num { font-family: var(--serif); font-size: 3rem; color: #d9c08c; line-height: 1; }
+  .strip__label { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; }
+  .strip__line { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.25rem; text-align: right; opacity: 0.9; }
+  @media (max-width: 900px) { .strip__grid { grid-template-columns: repeat(3, auto); justify-content: center; } .strip__line { grid-column: 1 / -1; text-align: center; } }
+  @media (max-width: 600px) {
+    .strip__grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 0.5rem; }
+    .strip__grid > div { flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; }
+    .strip__num { font-size: 2.4rem; }
+    .strip__label { font-size: 0.6rem; letter-spacing: 0.18em; }
+  }
+
+  .pillars { display: grid; gap: 2rem; margin-top: 4rem; }
+  @media (min-width: 900px) { .pillars { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .pillar { display: grid; grid-template-columns: minmax(140px, 0.8fr) 1fr; gap: 2rem; align-items: center; padding: 1.6rem; border: 1px solid rgba(168, 135, 74, 0.3); transition: border-color 0.4s, background 0.4s; }
+  .pillar:hover { border-color: var(--gold); background: #fffdf9; }
+  .pillar__img { aspect-ratio: 4 / 5; }
+  .pillar__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pillar__mr { color: var(--gold); font-size: 1.1rem; }
+  .pillar h3 { margin-top: 0.2rem; }
+  .pillar p { color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 520px) { .pillar { grid-template-columns: 1fr; } }
+
+  .signature__head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.5rem; }
+  .signature__head h2 { margin: 0; }
+
+  .story__img { width: min(100%, 320px); justify-self: center; }
+  .story__img :global(img) { aspect-ratio: 451 / 566; }
+
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.2rem, 3vw, 2.6rem); margin-top: 3.5rem; }
+  @media (min-width: 900px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+  .tile { display: block; text-align: center; }
+  .tile__img { aspect-ratio: 4 / 5; margin-bottom: 1.2rem; }
+  .tile__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tile__mr { color: var(--gold); font-size: 0.95rem; display: block; }
+  .tile h3 { font-size: 1.45rem; margin: 0.2rem 0 0.4rem; }
+  .tile__sum { font-size: 0.9rem; color: var(--muted); max-width: 22rem; margin-inline: auto; }
+  @media (max-width: 600px) { .tile__sum { display: none; } }
+
+  .showroom { display: grid; gap: 1.6rem; margin-top: 3.5rem; }
+  .showroom :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) {
+    .showroom { grid-template-columns: 1.3fr 1fr 0.8fr; grid-template-rows: auto auto; }
+    .showroom__a { grid-column: 1 / 3; aspect-ratio: 2.4 / 1; }
+    .showroom__b { grid-column: 3; grid-row: 1 / 3; }
+    .showroom__c { grid-column: 1; aspect-ratio: 4 / 3; }
+    .showroom__text { grid-column: 2; align-self: center; padding: 1rem; }
+  }
+  .quote--small { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); text-align: left; margin-bottom: 1rem; }
+
+  .promises { list-style: none; padding: 0; margin: 2rem 0 2.5rem; display: grid; gap: 1.1rem; }
+  .promises li { padding-left: 1.6rem; position: relative; color: #ddd3c1; }
+  .promises li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #d9c08c; }
+  .promises strong { color: #f6f0e4; font-weight: 400; }
+  .frame--dark { background: var(--emerald-2); border-color: rgba(217, 192, 140, 0.5); }
+
+  .occasions { display: grid; gap: 1px; margin-top: 3.5rem; background: rgba(168, 135, 74, 0.3); border: 1px solid rgba(168, 135, 74, 0.3); }
+  @media (min-width: 700px) { .occasions { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .occasions { grid-template-columns: repeat(3, 1fr); } }
+  .occasion { background: var(--ivory); padding: 2.2rem 2rem; transition: background 0.4s; }
+  .occasion:hover { background: #fffdf9; }
+  .occasion .mr { color: var(--gold); }
+  .occasion h3 { margin: 0.3rem 0 0.5rem; }
+  .occasion p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+  .recog { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .recog li { display: flex; flex-direction: column; padding: 1.1rem 0; border-top: 1px solid rgba(168, 135, 74, 0.3); }
+  .recog strong { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
+  .recog span { font-size: 0.9rem; color: var(--ink-soft); }
+  .recog em { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  .nowrap { white-space: nowrap; }
+  .map { aspect-ratio: 4 / 3; }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.35) sepia(0.15); }
+</style>

@@ -1,0 +1,13 @@
+---
+// Site emblem: JB monogram in a faceted double frame.
+// TODO(client): replace with the official vector logo (JB + peacock feather) when supplied.
+interface Props { size?: number; class?: string; title?: string }
+const { size = 44, class: cls = '', title = 'Joshi Bandhu monogram' } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={title} fill="none">
+  <rect x="6" y="6" width="52" height="52" stroke="currentColor" stroke-width="0.8" />
+  <rect x="9.5" y="9.5" width="45" height="45" stroke="currentColor" stroke-width="0.5" opacity="0.6" />
+  <path d="M32 2 L36 6 M32 2 L28 6 M32 62 L36 58 M32 62 L28 58 M2 32 L6 36 M2 32 L6 28 M62 32 L58 36 M62 32 L58 28" stroke="currentColor" stroke-width="0.6" />
+  <text x="32" y="41.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="26" font-weight="500" fill="currentColor">JB</text>
+  <circle cx="32" cy="48.5" r="1.4" fill="currentColor" />
+</svg>

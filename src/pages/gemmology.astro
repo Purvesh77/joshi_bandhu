@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import { Image } from 'astro:assets';
+import { waLink } from '../data/site';
+import emerald from '../assets/img/emerald.jpg';
+import navratnaImg from '../assets/img/navratna-strand.jpg';
+import honour from '../assets/img/vijaykumar-honour.jpg';
+import { pic } from '../data/collections';
+import Strip from '../components/Strip.astro';
+import FAQ from '../components/FAQ.astro';
+
+const gallery = [
+  { img: pic('yellow-sapphire-ring'), alt: 'Yellow sapphire set in a gold ring', caption: 'Yellow Sapphire · पुष्कराज' },
+  { img: pic('blue-sapphire-ring'), alt: 'Blue sapphire set in a gold ring', caption: 'Blue Sapphire · नीलम' },
+  { img: pic('emerald-rings-box'), alt: 'Emerald rings in a presentation box', caption: 'Emerald · पाचू' },
+  { img: pic('coral-cabochons'), alt: 'Red coral cabochons', caption: 'Red Coral · पोवळे' },
+  { img: pic('labradorite'), alt: 'Polished labradorite showing its play of colour', caption: 'Labradorite' },
+  { img: pic('lapis-lazuli'), alt: 'Lapis lazuli stones', caption: 'Lapis Lazuli' },
+  { img: pic('turquoise'), alt: 'Turquoise stones', caption: 'Turquoise · फिरोजा' },
+];
+const steps = [
+  { t: 'Listen', b: 'We begin with you: your recommendation, your budget and how you wish to wear the stone.' },
+  { t: 'Examine', b: 'Each stone is checked under the loupe and with gemmological instruments for identity, treatment and quality.' },
+  { t: 'Explain', b: 'We show you what we see, its colour, clarity and weight, so the choice is yours and informed.' },
+  { t: 'Certify', b: 'Your stone comes with its certificate and our written assurance of genuineness.' },
+];
+const upratna = [
+  { en: 'Moonstone', mr: 'चंद्रकांत' }, { en: 'Citrine', mr: 'सुनेला' }, { en: 'Amethyst', mr: 'जांभळा' },
+  { en: 'Peridot', mr: 'पेरिडॉट' }, { en: 'Iolite', mr: 'नीली' }, { en: 'Carnelian', mr: 'अकीक' },
+  { en: 'Turquoise', mr: 'फिरोजा' }, { en: 'Labradorite', mr: 'लॅब्राडोराइट' }, { en: 'Lapis Lazuli', mr: 'लाजवर्त' },
+];
+const faq = [
+  { q: 'How do I know a gemstone is natural?', a: 'Ask for a certificate from a recognised laboratory and buy from someone who will explain it to you. At our counter every gemstone is examined and its report is explained before you decide.' },
+  { q: 'Do you choose the stone for my rashi?', a: 'We recommend that the choice of stone comes from your astrologer. Our role is to make sure the stone you wear is genuine, of good quality and set so that it is comfortable to wear.' },
+  { q: 'What is the difference between carat and ratti?', a: 'Carat is the international unit of gem weight (1 ct = 0.2 g). Ratti is a traditional Indian unit still used by many families; we can quote in both.' },
+  { q: 'Can you check a stone I already own?', a: 'Yes. Bring it to the showroom and we will examine it and tell you honestly what we see.' },
+  { q: 'Are treated stones bad?', a: 'Not necessarily. Many gems are routinely heated. What matters is that it is disclosed to you, and priced accordingly.' },
+];
+
+
+const navratna = [
+  { mr: 'माणिक', en: 'Ruby', graha: 'Surya · Sun' },
+  { mr: 'मोती', en: 'Pearl', graha: 'Chandra · Moon' },
+  { mr: 'पोवळे', en: 'Red Coral', graha: 'Mangal · Mars' },
+  { mr: 'पाचू', en: 'Emerald', graha: 'Budh · Mercury' },
+  { mr: 'पुष्कराज', en: 'Yellow Sapphire', graha: 'Guru · Jupiter' },
+  { mr: 'हिरा', en: 'Diamond', graha: 'Shukra · Venus' },
+  { mr: 'नीलम', en: 'Blue Sapphire', graha: 'Shani · Saturn' },
+  { mr: 'गोमेद', en: 'Hessonite', graha: 'Rahu' },
+  { mr: 'लसण्या', en: 'Cat’s Eye', graha: 'Ketu' },
+];
+const cs = [
+  { k: 'Colour', v: 'The single most important factor for coloured stones: hue, tone and saturation.' },
+  { k: 'Clarity', v: 'Natural inclusions are a gem’s fingerprint. We help you read them, not fear them.' },
+  { k: 'Cut', v: 'A good cut releases brilliance and colour; it is craft, not just shape.' },
+  { k: 'Carat', v: 'Weight of the gemstone, where 1 ct = 0.200 g.' },
+];
+const care = [
+  'Wipe pearls with a soft cloth after every wear.',
+  'Store them in a closed box, never in the open.',
+  'Keep perfume, soap and acids away from pearls.',
+  'Restring a pearl mala every two to three years.',
+  'Real pearls may be rinsed in reetha (soapnut) water; imitation pearls should not touch water at all.',
+  'Keep pearl jewellery apart from other jewellery.',
+];
+---
+<Base title="Gemmology & Guidance" description="Certified gemstones, Navratna and rashi ratna guidance from a GII-qualified gemmologist at Joshi Bandhu, Jalgaon. Learn the 4 Cs, carat vs karat, and how to care for pearls.">
+  <section class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">Gemmology</span>
+      <p class="mr" style="color:var(--gold);font-size:1.3rem;margin:0">रत्नशास्त्र</p>
+      <h1>Expertise you can <em>trust</em></h1>
+      <p class="lead">Every gemstone we offer is chosen and explained by Vinit Vijaykumar Joshi, a qualified gemmologist from GII, Mumbai, so that you understand exactly what you are buying.</p>
+      <Ornament />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <figure class="frame reveal"><Image src={emerald} alt="A natural step-cut emerald showing its inclusions" widths={[210]} sizes="(min-width: 900px) 40vw, 80vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">The 4 Cs of gemstones</span>
+        <h2>How a gem is valued</h2>
+        <dl class="cs">
+          {cs.map((c) => (<div><dt>{c.k}</dt><dd>{c.v}</dd></div>))}
+        </dl>
+        <p class="aside"><strong>Carat or karat?</strong> Carat (ct) measures the weight of a gemstone. Karat (k) measures the purity of gold: 24k, 22k, 18k.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gems-gallery">
+    <div class="center narrow"><span class="eyebrow">From our counter</span><h2>Stones, up close</h2></div>
+    <Strip items={gallery} height={300} />
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Navratna · नवरत्न</span>
+        <h2>The nine gems</h2>
+        <p class="lead">Rashi ratna and Navagraha stones are chosen with care, ideally with your astrologer’s recommendation and our guidance on genuine, certified stones.</p>
+      </div>
+      <div class="split split--wide-left nav-split">
+        <ul class="navratna">
+          {navratna.map((n) => (
+            <li><span class="mr">{n.mr}</span><span class="navratna__en">{n.en}</span><span class="navratna__g">{n.graha}</span></li>
+          ))}
+        </ul>
+        <figure class="frame reveal"><Image src={navratnaImg} alt="A Navratna mala of nine polished gemstones strung with pearls" widths={[360]} sizes="(min-width: 900px) 30vw, 80vw" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Auspicious days</span>
+        <h2>Gurupushyamrut</h2>
+        <p>Each year, on the auspicious <span class="mr">गुरुपुष्यामृत</span> yoga, many families choose to buy their gemstones. <span class="mr">शुद्धतेची हमी, लेखी देतो आम्ही</span>: we give our promise of purity in writing. Follow our Facebook page for the coming dates.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Pearl care · मोत्यांची निगा</span>
+        <h2>Caring for pearls</h2>
+        <ol class="care">{care.map((c) => <li>{c}</li>)}</ol>
+        <p class="caption">From Vinit Joshi’s notes on pearl care.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap split split--wide-right">
+      <figure class="frame reveal"><Image src={honour} alt="Valuer Vijaykumar Joshi being honoured by the Practicing Valuers Association of India" widths={[326]} sizes="(min-width: 900px) 36vw, 80vw" /></figure>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">A family of experts</span>
+        <h2>Forty-five years of valuation</h2>
+        <p>Valuer Vijaykumar Joshi was honoured by the Practicing Valuers Association of India for 45 years of work in gold valuation. That eye for value and honesty is the foundation every stone at our counter rests on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Our process</span><h2>How we select a gemstone</h2></div>
+      <div class="split split--wide-right steps-split">
+        <figure class="frame reveal"><Image src={pic('gemmologist-loupe')} alt="Examining a gemstone through a loupe" widths={[480]} sizes="(min-width: 900px) 40vw, 90vw" /></figure>
+        <ol class="steps">
+          {steps.map((st, i) => (<li class={`reveal reveal-delay-${i}`}><span>{['I','II','III','IV'][i]}</span><div><h3>{st.t}</h3><p>{st.b}</p></div></li>))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="eyebrow">Uparatna · उपरत्न</span>
+        <h2>Semi-precious stones</h2>
+        <p class="lead">Traditionally worn for wellbeing, as substitutes for the major gems or simply for their beauty. We stock many, and source others on request.</p>
+      </div>
+      <ul class="upratna">
+        {upratna.map((u) => (<li><span class="navratna__en">{u.en}</span><span class="mr">{u.mr}</span></li>))}
+      </ul>
+      <p class="center caption">Beliefs around gemstones are traditional; we advise on genuineness and quality, not on outcomes.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="eyebrow">Credentials</span><h2>Recognised for quality</h2></div>
+      <div class="creds">
+        <figure class="frame reveal"><Image src={pic('award-2019')} alt="Business Excellence Award 2019 for Quality Assurance" widths={[480]} sizes="(min-width: 900px) 30vw, 90vw" /><figcaption>Business Excellence Award 2019 · Quality Assurance</figcaption></figure>
+        <figure class="frame reveal reveal-delay-1"><Image src={pic('award-certificate')} alt="Award certificate" widths={[480]} sizes="(min-width: 900px) 30vw, 90vw" /><figcaption>Certificate of recognition</figcaption></figure>
+        <div class="creds__list reveal reveal-delay-2">
+          <p><strong>Vinit Vijaykumar Joshi</strong><br />Qualified gemmologist, GII, Mumbai</p>
+          <p><strong>Vijaykumar Joshi</strong><br />Registered valuer; honoured for 45 years in gold valuation</p>
+          <p><strong>Written assurance</strong><br /><span class="mr">शुद्धतेची हमी, लेखी देतो आम्ही</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-parchment">
+    <div class="narrow"><FAQ items={faq} /></div>
+  </section>
+
+  <section class="section bg-emerald center">
+    <div class="narrow">
+      <h2>Book a gemstone consultation</h2>
+      <p class="lead">Bring your recommendation, your questions or a stone you already own. We will guide you honestly.</p>
+      <div class="btn-row"><a class="btn btn--light" href={waLink('Namaste! I would like to book a gemstone consultation.')} target="_blank" rel="noopener">Book on WhatsApp</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-hero h1 em { color: var(--gold); }
+  .cs { display: grid; gap: 1.2rem; margin: 2rem 0; }
+  .cs div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; border-top: 1px solid rgba(168, 135, 74, 0.3); padding-top: 1rem; }
+  .cs dt { font-family: var(--serif); font-size: 1.4rem; color: var(--gold); }
+  .cs dd { margin: 0; color: var(--ink-soft); }
+  .aside { font-size: 0.95rem; color: var(--ink-soft); }
+  .aside strong { font-weight: 400; color: var(--ink); }
+  .nav-split { margin-top: 3.5rem; }
+  .navratna { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1px; background: rgba(168, 135, 74, 0.3); border: 1px solid rgba(168, 135, 74, 0.3); }
+  .navratna li { background: var(--parchment); padding: 1.3rem 1.2rem; display: flex; flex-direction: column; }
+  .navratna .mr { font-size: 1.35rem; color: var(--emerald); }
+  .navratna__en { font-family: var(--serif); font-size: 1.15rem; }
+  .navratna__g { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .care { padding-left: 1.2rem; color: var(--ink-soft); }
+  .care li { margin-bottom: 0.55rem; padding-left: 0.4rem; }
+  .care li::marker { color: var(--gold); font-family: var(--serif); }
+  .gems-gallery .narrow { margin-bottom: 2.5rem; }
+  .steps-split { margin-top: 3rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; border-top: 1px solid rgba(168, 135, 74, 0.3); padding-top: 1.2rem; }
+  .steps li > span { font-family: var(--serif); color: var(--gold); font-size: 1.5rem; }
+  .steps h3 { margin: 0 0 0.3rem; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+  .upratna { list-style: none; padding: 0; margin: 3rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; }
+  .upratna li { background: var(--ivory); border: 1px solid rgba(168, 135, 74, 0.3); padding: 1.2rem; display: flex; flex-direction: column; text-align: center; }
+  .upratna .mr { color: var(--gold); }
+  .creds { display: grid; gap: 2rem; margin-top: 3rem; align-items: start; }
+  @media (min-width: 900px) { .creds { grid-template-columns: 1fr 1fr 1fr; } }
+  .creds__list p { border-top: 1px solid rgba(168, 135, 74, 0.3); padding-top: 1rem; color: var(--ink-soft); }
+  .creds__list strong { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--ink); }
+</style>
