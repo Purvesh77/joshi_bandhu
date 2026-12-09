@@ -242,3 +242,12 @@ html.nav-locked .wa-float { opacity: 0; visibility: hidden; }
 iframe, video, embed, object { max-width: 100%; }
 .split > *, .wrap > * { min-width: 0; }
 p, li, dd, a, h1, h2, h3, figcaption { overflow-wrap: break-word; }
+
+/* Phones: two-button rows sit side by side in equal columns. */
+@media (max-width: 600px) {
+  .btn-row:has(> .btn + .btn) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .btn-row:has(> .btn + .btn) > .btn {
+    justify-content: center; text-align: center; line-height: 1.35;
+    padding: 1em 0.6em; font-size: 0.66rem; letter-spacing: 0.14em; min-width: 0;
+  }
+}
